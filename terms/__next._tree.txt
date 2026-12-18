@@ -1,4 +1,4 @@
-:HL["/myriad-preview/_next/static/chunks/928bf28180cdb969.css","style"]
+:HL["/myriad-preview/_next/static/chunks/06a77ec012f84dea.css","style"]
 :HL["/myriad-preview/_next/static/media/7ebf22b5a21034f8-s.p.d8bad3ab.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/myriad-preview/_next/static/media/99e609270109b47d-s.p.35f00e06.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/myriad-preview/_next/static/media/caa3a2e1cccd8315-s.p.3b6cae6d.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -6,4 +6,4 @@
 :HL["/myriad-preview/_next/static/media/effe91970fc4db64-s.p.59d516ed.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/myriad-preview/assets/logo.svg","image"]
 :HL["/myriad-preview/assets/logo-asuc.png","image"]
-0:{"buildId":"_nDf5xNXJXL00wk1WJ0LF","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"terms","paramType":null,"paramKey":"terms","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+0:{"buildId":"UwR8_J3O9YE98_OiNWBTV","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"terms","paramType":null,"paramKey":"terms","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
