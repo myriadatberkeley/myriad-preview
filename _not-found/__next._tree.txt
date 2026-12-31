@@ -1,4 +1,4 @@
-:HL["/myriad-preview/_next/static/chunks/d1109bd5594e9ff8.css","style"]
+:HL["/myriad-preview/_next/static/chunks/b1e3cf529a19ddf6.css","style"]
 :HL["/myriad-preview/assets/logo.svg","image"]
 :HL["/myriad-preview/assets/logo-asuc.png","image"]
-0:{"buildId":"8Dg0GCI-JIPdPGhGPcGPK","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"/_not-found","paramType":null,"paramKey":"/_not-found","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
+0:{"buildId":"KBWZgDjBoSf-czfOOcEk5","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"/_not-found","paramType":null,"paramKey":"/_not-found","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
