@@ -1,0 +1,72 @@
+/* Preview motion layer. All colors inherit the existing Myriad theme. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Keep the header fixed while the page itself has a restrained editorial wipe. */
+  html.myriad-route-incoming > body > section:first-of-type,
+  html.myriad-route-incoming > body > main {
+    animation: myriad-page-arrive .58s cubic-bezier(.19,.88,.28,1) both;
+  }
+  @keyframes myriad-page-arrive {
+    0% { opacity: .55; transform: translate3d(0,26px,0); clip-path: inset(0 0 11% 0); }
+    100% { opacity: 1; transform: translate3d(0,0,0); clip-path: inset(0 0 0 0); }
+  }
+
+  /* A single active-page rule glides underneath the existing desktop links. */
+  header nav[aria-label="Primary"][data-myriad-nav] { position: relative; }
+  header nav[aria-label="Primary"][data-myriad-nav]::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    top: var(--myriad-nav-y, 32px);
+    left: 0;
+    width: var(--myriad-nav-width, 0px);
+    height: 1px;
+    background: var(--brand);
+    transform: translateX(var(--myriad-nav-x, 0px));
+    opacity: var(--myriad-nav-visible, 0);
+    transition: transform .43s cubic-bezier(.22,.8,.24,1),
+      width .43s cubic-bezier(.22,.8,.24,1), opacity .22s ease;
+  }
+  header nav[aria-label="Primary"][data-myriad-nav] a[aria-current="page"]>.nav-link:after { opacity: 0; }
+
+  /* Pull a selected paper sheet noticeably out of the stack before settling. */
+  .deck-card[data-active] {
+    animation: myriad-file-extract-v4 .74s both;
+  }
+  .deck-card[data-active] .deck-body {
+    animation: myriad-sheet-unfold-v4 .68s cubic-bezier(.19,.8,.24,1) both;
+  }
+  @keyframes myriad-file-extract-v4 {
+    0% { translate: 0 0; animation-timing-function: cubic-bezier(.18,.72,.25,1); }
+    30% { translate: clamp(12px,2.4vw,32px) -11px; animation-timing-function: cubic-bezier(.22,.72,.2,1); }
+    100% { translate: 0 0; }
+  }
+  @keyframes myriad-sheet-unfold-v4 {
+    0% { clip-path: inset(0 0 100% 0); transform: translateY(-6px); }
+    22% { clip-path: inset(0 0 78% 0); transform: translateY(-6px); }
+    100% { clip-path: inset(0 0 0 0); transform: translateY(0); }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .deck-card:not([data-active]) {
+      transition: height .6s var(--ease-out-soft), transform .6s var(--ease-out-soft),
+        left .6s var(--ease-out-soft), right .6s var(--ease-out-soft),
+        background-color .6s var(--ease-out-soft), border-color .6s var(--ease-out-soft),
+        translate .27s var(--ease-out-soft);
+    }
+    .deck-card:not([data-active]):hover { translate: 9px -3px; }
+  }
+
+  /* Give existing action arrows a small but legible directional response. */
+  a.group .arrow, button.group .arrow { transition: transform .28s var(--ease-ui), color .28s var(--ease-ui); }
+  a.group:hover .arrow, a.group:focus-visible .arrow, button.group:hover .arrow { transform: translateX(5px); }
+}
+@media (max-width: 767px) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes myriad-file-extract-v4 {
+      0% { translate: 0 0; animation-timing-function: cubic-bezier(.18,.72,.25,1); }
+      30% { translate: 8px -5px; animation-timing-function: cubic-bezier(.22,.72,.2,1); }
+      100% { translate: 0 0; }
+    }
+  }
+}
+/* Anchor targets clear the existing fixed header, even with reduced motion. */
+section[id], [id="contact"], [id="team"] { scroll-margin-top: 90px; }
