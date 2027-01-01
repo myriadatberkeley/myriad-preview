@@ -11,3 +11,46 @@
  .deck,.deck-card{transition-duration:.6s;transition-timing-function:var(--ease-out-soft)}
  .deck-title{transition:font-size .6s var(--ease-out-soft),margin-top .6s var(--ease-out-soft),color var(--t-base) var(--ease-ui)}
 }
+
+/* Motion study: typography and paper. Existing brand and layout remain intact. */
+@media (prefers-reduced-motion:no-preference){
+ html.motion [data-reveal-mode=children][data-reveal=hidden] h2 .mask>span{
+  transform:translateY(calc(105% * var(--reveal-dir,1)));
+ }
+ html.motion [data-reveal-mode=children][data-reveal=shown] h2 .mask>span{
+  transform:translateY(0);
+  transition:transform .85s var(--ease-ui);
+  transition-delay:calc(var(--reveal-delay,0s) + var(--myriad-line-delay,0s));
+ }
+ html.motion [data-reveal] h2 .mask:nth-child(2){--myriad-line-delay:.12s}
+ html.motion [data-reveal] h2 .mask:nth-child(3){--myriad-line-delay:.24s}
+
+ /* Single-line headings use a shallow clipping reveal, not another fade. */
+ html.motion [data-reveal-mode=children][data-reveal=hidden] h2 .reveal-mask>span{
+  clip-path:inset(0 -.1em 100% -.1em);
+ }
+ html.motion [data-reveal-mode=children][data-reveal=shown] h2 .reveal-mask>span{
+  clip-path:inset(-.15em -.1em -.2em -.1em);
+  transition:clip-path .72s var(--ease-ui),transform .72s var(--ease-out-soft),opacity .42s var(--ease-out-soft);
+  transition-delay:calc(var(--reveal-delay,0s) + var(--step,0s)*.6);
+ }
+
+ /* Separate translate from the deck's measured transforms, so the sheet
+    briefly clears its neighbours before settling into its existing position. */
+ .deck-card[data-active]{
+  animation:myriad-file-draw .6s both;
+ }
+ .deck-card[data-active] .deck-body{
+  animation:myriad-file-reveal .6s var(--ease-out-soft) both;
+ }
+ @keyframes myriad-file-draw{
+  0%{translate:0 0;animation-timing-function:cubic-bezier(.18,.72,.25,1)}
+  36%{translate:clamp(6px,1vw,14px) -7px;animation-timing-function:var(--ease-out-soft)}
+  100%{translate:0 0}
+ }
+ @keyframes myriad-file-reveal{
+  0%{clip-path:inset(0 0 100% 0)}
+  18%{clip-path:inset(0 0 80% 0)}
+  100%{clip-path:inset(0 0 0 0)}
+ }
+}
