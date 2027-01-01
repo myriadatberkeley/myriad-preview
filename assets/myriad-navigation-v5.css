@@ -1,0 +1,78 @@
+/* Motion editing only: preserve the existing typography, layout and palette. */
+@media (prefers-reduced-motion: no-preference) {
+  /* Ordinary content remains readable and never hides when scrolling back. */
+  html.motion [data-reveal][data-reveal]:not([data-reveal-mode=children]),
+  html.motion [data-reveal][data-reveal] :is(.reveal-rise,.reveal-mask>span,.reveal-line),
+  html.motion [data-reveal-mode=children][data-reveal][data-reveal] h2 .mask>span {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  html.motion [data-reveal-mode=children][data-reveal=hidden] h2 .reveal-mask>span,
+  html.motion [data-reveal-mode=children][data-reveal=shown] h2 .reveal-mask>span {
+    clip-path: none;
+    transition: none;
+  }
+
+  /* No competing scroll parallax or cursor-following buttons. Keep the
+     original hero's line-by-line introduction and the photo panel wipe. */
+  section[aria-label="Introduction"] :is([data-statement],[data-drift-slow],[data-wordmark]),
+  .photo-frame [data-image],
+  span[style*="max-content"]:has(>span>a),
+  span[style*="max-content"]:has(>span>button),
+  span[style*="max-content"]>span:has(>a,>button) {
+    transform: none !important;
+  }
+
+  /* One short entrance for intentional route changes, never on a home reload. */
+  html.myriad-route-incoming > body > section:first-of-type,
+  html.myriad-route-incoming > body > main {
+    animation: myriad-page-arrive-v5 .4s cubic-bezier(.22,.8,.25,1) both;
+  }
+  @keyframes myriad-page-arrive-v5 {
+    0% { opacity: .88; transform: translate3d(0,8px,0); }
+    100% { opacity: 1; transform: translate3d(0,0,0); }
+  }
+
+  /* Only the active navigation rule moves. */
+  header nav[aria-label="Primary"][data-myriad-nav] { position: relative; }
+  header nav[aria-label="Primary"][data-myriad-nav]::before {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    top: var(--myriad-nav-y, 32px);
+    left: 0;
+    width: var(--myriad-nav-width, 0px);
+    height: 1px;
+    background: var(--brand);
+    transform: translateX(var(--myriad-nav-x, 0px));
+    opacity: var(--myriad-nav-visible, 0);
+    transition: transform .32s cubic-bezier(.22,.8,.24,1),
+      width .32s cubic-bezier(.22,.8,.24,1), opacity .2s ease;
+  }
+  header nav[aria-label="Primary"][data-myriad-nav] a[aria-current="page"]>.nav-link:after { opacity: 0; }
+
+  /* Service files move only when selected, not whenever a cursor passes. */
+  .deck-card[data-active] { animation: myriad-file-extract-v5 .58s both; }
+  .deck-card[data-active] .deck-body {
+    animation: myriad-sheet-unfold-v5 .5s cubic-bezier(.19,.8,.24,1) both;
+  }
+  @keyframes myriad-file-extract-v5 {
+    0% { translate: 0 0; animation-timing-function: cubic-bezier(.18,.72,.25,1); }
+    30% { translate: clamp(6px,1.4vw,20px) -7px; animation-timing-function: cubic-bezier(.22,.72,.2,1); }
+    100% { translate: 0 0; }
+  }
+  @keyframes myriad-sheet-unfold-v5 {
+    0% { clip-path: inset(0 0 100% 0); }
+    100% { clip-path: inset(0 0 0 0); }
+  }
+}
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  @keyframes myriad-file-extract-v5 {
+    0% { translate: 0 0; animation-timing-function: cubic-bezier(.18,.72,.25,1); }
+    30% { translate: 6px -4px; animation-timing-function: cubic-bezier(.22,.72,.2,1); }
+    100% { translate: 0 0; }
+  }
+}
+section[id], [id="contact"], [id="team"] { scroll-margin-top: 90px; }
