@@ -14,6 +14,29 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && !mobile.hidden) { closeMenu(); toggle.focus(); } });
     matchMedia('(min-width:801px)').addEventListener('change', e => { if (e.matches) closeMenu(); });
   }
+  // A small amount of motion to introduce the editorial composition; never hide content.
+  const motionPreference = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  if (motionPreference && !motionPreference.matches && typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add(entry.target.tagName === 'IMG' ? 'motion-image' : 'motion-in');
+        observer.unobserve(entry.target);
+      });
+    }, {threshold: 0.2});
+    document.querySelectorAll('.section-intro, .spread-copy, .spread-image img, .wide-photo img')
+      .forEach(element => observer.observe(element));
+    const mark = document.querySelector('.folio-mark');
+    if (mark && typeof window !== 'undefined') {
+      let frame = 0;
+      const move = () => {
+        frame = 0;
+        mark.style.setProperty('--folio-drift', Math.min(24, window.scrollY * 0.045) + 'px');
+      };
+      window.addEventListener('scroll', () => { if (!frame && window.scrollY < 900) frame = requestAnimationFrame(move); }, {passive:true});
+      motionPreference.addEventListener('change', e => { if (e.matches) mark.style.removeProperty('--folio-drift'); });
+    }
+  }
   // One open work engagement at a time. Native details preserve keyboard and no-JS behavior.
   const workRows = [...document.querySelectorAll('.work-row')];
   workRows.forEach(row => row.addEventListener('toggle', () => {
