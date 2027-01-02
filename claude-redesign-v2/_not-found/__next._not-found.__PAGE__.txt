@@ -1,0 +1,6 @@
+1:"$Sreact.fragment"
+2:I[22016,["/myriad-preview/claude-redesign-v2/_next/static/chunks/c6a2f94d1b311ffe.js","/myriad-preview/claude-redesign-v2/_next/static/chunks/c7a806b17df3ee4b.js"],""]
+3:I[97367,["/myriad-preview/claude-redesign-v2/_next/static/chunks/ff1a16fafef87110.js","/myriad-preview/claude-redesign-v2/_next/static/chunks/d2be314c3ece3fbe.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+0:{"buildId":"Tu96A5CPNeTBRYacO3-dw","rsc":["$","$1","c",{"children":[["$","section",null,{"className":"ground-ink","children":["$","div",null,{"className":"wrap flex min-h-[80svh] flex-col justify-center pt-masthead pb-section","children":[["$","h1",null,{"className":"t-display max-w-[14ch]","children":"There is no page at this address."}],["$","p",null,{"className":"t-body mt-lede max-w-[44ch] text-[var(--fg-3)]","children":"It may have moved. The home page links to everything on the site."}],["$","$L2",null,{"href":"/","className":"btn mt-para self-start","children":"Go to the home page"}]]}]}],null,["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"loading":null,"isPartial":false}
+5:null

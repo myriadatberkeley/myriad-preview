@@ -1,0 +1,7 @@
+:HL["/myriad-preview/claude-redesign-v2/_next/static/chunks/d5d74aefa308f5b1.css","style"]
+:HL["/myriad-preview/claude-redesign-v2/_next/static/media/geist_latin_wght_normal-s.p.032ca696.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/myriad-preview/claude-redesign-v2/_next/static/media/ibm_plex_mono_latin_400_normal-s.p.b16e90e9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/myriad-preview/claude-redesign-v2/_next/static/media/ibm_plex_mono_latin_500_normal-s.p.f9d3494a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/myriad-preview/claude-redesign-v2/_next/static/media/instrument_serif_latin_400_italic-s.p.a54245c9.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/myriad-preview/claude-redesign-v2/_next/static/media/instrument_serif_latin_400_normal-s.p.bb7f6af7.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+0:{"buildId":"Tu96A5CPNeTBRYacO3-dw","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"services","paramType":null,"paramKey":"services","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
